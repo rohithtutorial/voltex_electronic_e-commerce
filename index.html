@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VOLTEX &#x2014; Electronics &amp; Gadgets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" href="#home">VOLT<span>EX</span></a>
+
+  <div class="nav-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search phones, laptops, earbuds..." oninput="handleSearch()"/>
+    <button class="search-clear" id="searchClear" onclick="clearSearch()">&#x2715;</button>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#deals">Deals</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="icon-btn cart-btn" onclick="toggleCart()" aria-label="Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 22c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1zm11 0c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1zM1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="cart-badge" id="cartBadge"></span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="mobileSearchInput" placeholder="Search products..." oninput="handleMobileSearch()"/>
+  </div>
+  <a href="#home"     onclick="closeMobileMenu()">Home</a>
+  <a href="#products" onclick="closeMobileMenu()">Products</a>
+  <a href="#deals"    onclick="closeMobileMenu()">Deals</a>
+</div>
+
+<!-- HERO -->
+<div class="hero-section" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">&#x1F525; Hot Deals This Week</div>
+      <h1>Next-Gen<br/><span>Gadgets</span><br/>Delivered Fast</h1>
+      <p>Phones, laptops, earbuds &amp; more &#x2014; top brands, best prices, shipped to your door.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">Shop Now</a>
+        <a href="#deals"    class="btn-ghost">View Deals &#x2192;</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>10K+</strong><span>Products</span></div>
+        <div><strong>50K+</strong><span>Customers</span></div>
+        <div><strong>4.8&#x2605;</strong><span>Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="floating-cards">
+        <div class="float-card fc1">
+          <span class="fc-emoji">&#x1F4F1;</span>
+          <div class="fc-text"><span>iPhone 16 Pro</span><em>&#x20B9;1,19,900</em></div>
+        </div>
+        <div class="float-card fc2">
+          <span class="fc-emoji">&#x1F4BB;</span>
+          <div class="fc-text"><span>MacBook Air M3</span><em>&#x20B9;1,14,900</em></div>
+        </div>
+        <div class="float-card fc3">
+          <span class="fc-emoji">&#x1F3A7;</span>
+          <div class="fc-text"><span>AirPods Pro 2</span><em>&#x20B9;24,900</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Free Shipping &#x20B9;499+</span><b>&middot;</b>
+    <span>EMI Available</span><b>&middot;</b>
+    <span>1 Year Warranty</span><b>&middot;</b>
+    <span>Easy Returns</span><b>&middot;</b>
+    <span>COD Available</span><b>&middot;</b>
+    <span>Genuine Products</span><b>&middot;</b>
+    <span>Free Shipping &#x20B9;499+</span><b>&middot;</b>
+    <span>EMI Available</span><b>&middot;</b>
+    <span>1 Year Warranty</span><b>&middot;</b>
+    <span>Easy Returns</span><b>&middot;</b>
+    <span>COD Available</span><b>&middot;</b>
+    <span>Genuine Products</span><b>&middot;</b>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section categories-section">
+  <div class="container">
+    <h2 class="section-heading">Browse Categories</h2>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterCat('Smartphone')">
+        <div class="cat-emoji">&#x1F4F1;</div><p>Smartphones</p>
+      </div>
+      <div class="cat-card" onclick="filterCat('Laptop')">
+        <div class="cat-emoji">&#x1F4BB;</div><p>Laptops</p>
+      </div>
+      <div class="cat-card" onclick="filterCat('Audio')">
+        <div class="cat-emoji">&#x1F3A7;</div><p>Audio</p>
+      </div>
+      <div class="cat-card" onclick="filterCat('Tablet')">
+        <div class="cat-emoji">&#x1F4F2;</div><p>Tablets</p>
+      </div>
+      <div class="cat-card" onclick="filterCat('Smartwatch')">
+        <div class="cat-emoji">&#x231A;</div><p>Wearables</p>
+      </div>
+      <div class="cat-card" onclick="filterCat('Accessories')">
+        <div class="cat-emoji">&#x1F50C;</div><p>Accessories</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section products-section" id="products">
+  <div class="container">
+    <div class="products-top">
+      <div>
+        <h2 class="section-heading">All Products</h2>
+        <p id="resultCount" class="result-count"></p>
+      </div>
+      <div class="filter-row">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="ftab active" data-cat="All"         onclick="filterCat('All')">All</button>
+          <button class="ftab"        data-cat="Smartphone"  onclick="filterCat('Smartphone')">Phones</button>
+          <button class="ftab"        data-cat="Laptop"      onclick="filterCat('Laptop')">Laptops</button>
+          <button class="ftab"        data-cat="Audio"       onclick="filterCat('Audio')">Audio</button>
+          <button class="ftab"        data-cat="Tablet"      onclick="filterCat('Tablet')">Tablets</button>
+          <button class="ftab"        data-cat="Smartwatch"  onclick="filterCat('Smartwatch')">Wearables</button>
+          <button class="ftab"        data-cat="Accessories" onclick="filterCat('Accessories')">Accessories</button>
+        </div>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- DEALS BANNER -->
+<section class="deals-banner" id="deals">
+  <div class="container deals-inner">
+    <div>
+      <p class="deals-tag">&#x26A1; Limited Time Offer</p>
+      <h2>Up to <span>40% OFF</span><br/>on Top Brands</h2>
+      <p class="deals-sub">Apple, Samsung, Sony, Bose &amp; more &#x2014; this week only.</p>
+      <a href="#products" class="btn-primary">Grab the Deal</a>
+    </div>
+    <div class="deals-icons">
+      <span>&#x1F4F1;</span>
+      <span>&#x1F4BB;</span>
+      <span>&#x1F3A7;</span>
+      <span>&#x231A;</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">VOLT<span>EX</span></div>
+      <p>Your trusted destination for genuine electronics &amp; gadgets.</p>
+      <p>&#x1F4CD; Coimbatore, Tamil Nadu</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#products">Smartphones</a>
+      <a href="#products">Laptops</a>
+      <a href="#products">Audio</a>
+      <a href="#products">Accessories</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">Warranty</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>support@voltex.in</p>
+      <p>+91 98765 43210</p>
+      <p>Mon&#x2013;Sat, 9am&#x2013;6pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&#169; 2025 VOLTEX. All rights reserved.</p>
+    <p>Made with &#x2764;&#xFE0F; in Tamil Nadu</p>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Cart <span id="cartCount"></span></h3>
+    <button onclick="toggleCart()">&#x2715;</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">&#x1F6D2;<br/>Your cart is empty</div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong id="cartTotal">&#x20B9;0</strong>
+    </div>
+    <button class="btn-primary btn-block" onclick="checkout()">Proceed to Checkout</button>
+    <button class="btn-outline-sm" onclick="toggleCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModal()"></div>
+<div class="modal" id="modal">
+  <button class="modal-x" onclick="closeModal()">&#x2715;</button>
+  <div id="modalContent"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
